@@ -20,7 +20,7 @@ class ThompsonBuilder:
         n1.accept.is_accept = False
         transitions = dict(n1.transitions)
         for k, v in n2.transitions.items():
-            transitions[k] = set(v)
+            transitions.setdefault(k, set()).update(v)
         transitions.setdefault((n1.accept, None), set()).add(n2.start)
         return NFA(
             states=n1.states | n2.states,
@@ -36,7 +36,7 @@ class ThompsonBuilder:
         new_accept = self._new_state(is_accept=True)
         transitions = dict(n1.transitions)
         for k, v in n2.transitions.items():
-            transitions[k] = set(v)
+            transitions.setdefault(k, set()).update(v)
         transitions[(new_start, None)] = {n1.start, n2.start}
         transitions.setdefault((n1.accept, None), set()).add(new_accept)
         transitions.setdefault((n2.accept, None), set()).add(new_accept)
